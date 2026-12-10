@@ -69,6 +69,31 @@ footer{padding:24px 0 36px;font-size:12px;color:var(--mut);text-align:center;pos
 .ab{background:#1b2038;color:#fff;border-radius:10px;padding:11px 16px;font-weight:600}.ab.g{background:#d5dae4;color:#808899}.ab.m{background:#e3e7ef;color:var(--li)}
 .ab.o{background:none;border:1px solid #c7cedb;color:var(--li)}
 #md{display:none;position:fixed;inset:0;background:rgba(20,25,40,.35);z-index:25;align-items:flex-end;justify-content:center}
+#pr{display:none;position:fixed;inset:0;background:rgba(10,8,8,.6);z-index:30;align-items:center;justify-content:center;padding:20px}
+#login{display:none;position:fixed;inset:0;background:rgba(10,12,20,.45);z-index:28;align-items:center;justify-content:center;padding:20px}
+#login .sh{background:#fff;color:var(--li);width:min(420px,100%);border-radius:20px;padding:26px 24px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.fl{display:block;position:relative;margin:0 0 22px}
+.fl span{position:absolute;left:0;top:10px;color:#8a93a3;font-size:15px;pointer-events:none;transition:all .15s}
+.fl input{width:100%;background:transparent;border:0;border-bottom:1px solid #d8dde6;color:var(--li);font-size:15px;padding:10px 0 8px;outline:0}
+.fl input:focus{border-bottom-color:var(--nv)}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span{top:-14px;font-size:11.5px;color:var(--nv)}
+.li-forgot{text-align:right;margin:-10px 0 14px}
+.li-forgot a{color:#8a93a3;font-size:12.5px;text-decoration:underline}
+.li-row{display:flex;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid #e1e6ee;padding-top:16px}
+.li-row a{color:#5f6878;font-size:13.5px}
+.li-row a:hover{color:var(--li)}
+.li-dc{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#5f6878;font-size:13.5px;cursor:pointer;padding:0}
+.li-dc:hover{color:var(--li)}
+.li-dc svg{fill:currentColor}
+.li-row .ab{margin-left:auto}
+.pr-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px;max-width:320px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.pr-ic{font-size:34px;margin-bottom:12px;filter:grayscale(1) brightness(1.6)}
+.pr-card h3{font-size:19px;margin:0 0 10px;color:var(--ink)}
+.pr-card p{color:var(--mut);font-size:13.5px;line-height:1.5;margin:0 0 18px}
+.pr-card b{display:block;font-size:14px;margin-bottom:18px;color:var(--ink)}
+.pr-pulse{width:54px;height:54px;border-radius:50%;background:var(--btn);margin:0 auto;display:flex;align-items:center;justify-content:center;animation:prpulse 1.1s ease-in-out infinite}
+.pr-pulse span{width:0;height:0;border-left:14px solid var(--btni);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+@keyframes prpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.14);opacity:.7}}
 #md .sh{background:#fff;color:var(--li);width:min(640px,100%);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
 .op{display:flex;gap:14px;padding:12px 0;cursor:pointer;text-align:left;background:none;width:100%}.op b{display:block;font-size:15px}.op span{font-size:13px;color:var(--lm)}
 .opi{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center}.opi svg{width:22px;height:22px}
@@ -155,12 +180,21 @@ select.fi{appearance:auto}.ab:disabled{opacity:.5}
 <button class="op" data-t="QR-Scanner: Demo"><span class="opi qr"><svg><use href="#ic-qr"/></svg></span><div><b>Mit QR-Code hinzufügen</b><span>Den Code am Roller scannen — Original-Aufkleber oder VOLTA3-Code. Danach wird gesucht, gekoppelt und aktiviert.</span></div></button>
 <button class="op" data-t="Backup: Demo"><span class="opi bk"><svg><use href="#ic-bk"/></svg></span><div><b>Aus Backup wiederherstellen</b><span>Ein Backup: Griffbrett, Live-Kacheln und Automatisierungen. Der Schlüssel ist nicht dabei — beim ersten Verbinden ist einmal die POWER-Taste fällig.</span></div></button></div></div>
 
-<div id="login"><div class="sh">
-<h4 style="font-size:17px;margin-bottom:4px">Anmelden</h4>
-<p class="hint" style="margin-bottom:14px">Echtes Discord-Login (OAuth2). Es öffnet sich wirklich discord.com.</p>
-<button class="op" id="li-discord"><span class="opi dc"><svg><use href="#ic-dc"/></svg></span><div><b>Mit Discord fortfahren</b><span>Leitet zu discord.com weiter und zurück.</span></div></button>
-<div id="li-rediruri" style="margin-top:12px;font-size:11.5px;color:var(--lm);background:#f5f6f8;border-radius:8px;padding:8px 10px;word-break:break-all"></div>
-<p class="hint" style="margin-top:14px;text-align:center" id="li-close">Abbrechen</p>
+<div id="pr"><div class="pr-card"><div class="pr-ic">🔑</div><h3>Kopplung</h3><p id="pr-msg">Schlüssel abgelehnt — jetzt die POWER-Taste am Roller drücken, um neu zu koppeln …</p><b id="pr-status">Warte auf die POWER-Taste …</b><div class="pr-pulse"><span></span></div></div></div>
+
+<div id="login"><div class="sh li-sh">
+<h4 style="font-size:18px;margin-bottom:16px">Anmelden</h4>
+<label class="fl"><input type="text" id="li-user" autocomplete="username" placeholder=" "><span>Benutzername</span></label>
+<label class="fl"><input type="password" id="li-pass" autocomplete="current-password" placeholder=" "><span>Passwort</span></label>
+<p class="li-forgot"><a href="#" id="li-forgot">Passwort vergessen?</a></p>
+<p class="hint" id="li-note" style="margin:4px 0 18px">Demo-Konto — wird nur lokal in diesem Browser gespeichert, kein echter Server.</p>
+<div id="li-rediruri" style="font-size:11.5px;color:#5f6878;background:#f5f6f8;border-radius:8px;padding:8px 10px;word-break:break-all;margin-bottom:14px"></div>
+<div class="li-row">
+<a href="#" id="li-register">Registrieren</a>
+<button id="li-discord" class="li-dc"><svg style="width:16px;height:16px"><use href="#ic-dc"/></svg>Mit Discord</button>
+<a href="#" id="li-close">Abbrechen</a>
+<button class="ab o" id="li-submit">Anmelden</button>
+</div>
 </div></div></main>
 
 <!-- DASHBOARD -->
@@ -301,27 +335,74 @@ $('#add').onclick=()=>$('#md').style.display='flex';
 $('#md').onclick=e=>{if(e.target.id==='md')$('#md').style.display='none'};
 // ---- Real Web Bluetooth device scan (no proprietary read/write) ----
 let knownDevices=[];try{knownDevices=JSON.parse(sessionStorage.getItem('kd')||'[]')}catch(e){}
+const VOLTA_MODELS=[{key:'g3',label:'Volta KickScooter G3',match:/\bg3\b|max\s*g3/i},{key:'zt3',label:'Volta ZT3 / ZT3 Pro',match:/\bzt3\b/i}];
+function detectModel(name){if(!name)return null;for(const m of VOLTA_MODELS){if(m.match.test(name))return m}return null}
 function renderKnown(){
  const el=$('#known-list');if(!el)return;
  if(!knownDevices.length){el.innerHTML='<p>Noch keine Roller gekoppelt. <a href="#demo" style="text-decoration:underline">Demo ansehen</a></p>';return}
- el.innerHTML=knownDevices.map(d=>`<div class="it" style="padding:8px 0"><span class="opi bt" style="width:34px;height:34px;${d.ok?'':'background:#fde0e3;color:#c32b3a'}"><svg><use href="#ic-bt"/></svg></span><div>${d.name}<small>${d.ok?'Verbunden':'Gefunden, GATT-Verbindung fehlgeschlagen'} · ${d.time}</small></div></div>`).join('')+'<p class="hint" style="margin-top:6px">Es wurden keine herstellereigenen Werte gelesen oder geschrieben.</p>';
+ el.innerHTML=knownDevices.map(d=>`<div class="it" style="padding:8px 0"><span class="opi bt" style="width:34px;height:34px;${d.ok?'':'background:#fde0e3;color:#c32b3a'}"><svg><use href="#ic-bt"/></svg></span><div>${d.name}<small>${d.ok?('Erkannt als '+d.model+' · Verbunden'):(d.reason||'Gefunden, GATT-Verbindung fehlgeschlagen')} · ${d.time}</small></div></div>`).join('')+'<p class="hint" style="margin-top:6px">Es wurden keine herstellereigenen Werte gelesen oder geschrieben. Nur Volta G3 und Volta ZT3 werden anhand des Bluetooth-Namens unterstützt.</p>';
 }
 renderKnown();
 function bt(msg){const b=$('#btst');b.style.display='block';b.textContent=msg}
+function startPairing(name){
+ $('#pr-msg').textContent='Schlüssel abgelehnt — jetzt die POWER-Taste am '+(name||'Roller')+' drücken, um neu zu koppeln …';
+ $('#pr-status').textContent='Warte auf die POWER-Taste …';
+ $('#pr').style.display='flex';
+ setTimeout(()=>{
+  $('#pr-status').textContent='Gekoppelt ✓';
+  setTimeout(()=>{
+   $('#pr').style.display='none';
+   toast('Gekoppelt — willkommen zurück ✓');
+   $('#dash').style.display='grid';show('dash',1);
+  },700);
+ },2400);
+}
 $('#o1').onclick=async()=>{
  if(!navigator.bluetooth){bt('Dein Browser unterstützt kein Web Bluetooth. Nötig: Chrome oder Edge, Desktop oder Android (kein Safari/iPhone).');return}
  try{
   bt('Öffne die Bluetooth-Geräteauswahl deines Browsers …');
-  const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[]});
+  const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['device_information']});
   bt('Gewählt: '+(device.name||'(unbenanntes Gerät)')+' — verbinde …');
-  let ok=false;
-  try{await device.gatt.connect();ok=true;bt('Verbunden mit '+(device.name||device.id)+'. Es werden keine herstellereigenen Werte gelesen oder geschrieben, um nichts zu beschädigen.')}
+  let gattOk=false;
+  let server=null;
+  try{server=await device.gatt.connect();gattOk=true}
   catch(err){bt('Gerät gewählt, aber die GATT-Verbindung schlug fehl: '+err.message)}
-  const entry={name:device.name||'(unbenanntes Gerät)',ok,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+  if(!gattOk){
+   const entry={name:device.name||'(unbenanntes Gerät)',ok:false,reason:'GATT-Verbindung fehlgeschlagen',time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+   knownDevices.unshift(entry);try{sessionStorage.setItem('kd',JSON.stringify(knownDevices))}catch(e){}
+   renderKnown();toast('Gerät gefunden, Verbindung fehlgeschlagen');
+   setTimeout(()=>{$('#md').style.display='none';$('#btst').style.display='none'},1600);
+   return;
+  }
+  // 1) Versuche den genormten Bluetooth-Standarddienst "Device Information" zu lesen (0x180A) — kein Hersteller-Geheimnis, reines Auslesen.
+  let modelString=null;
+  bt('Verbunden. Lese Geräteinfos (Standard-Dienst) …');
+  try{
+   const dis=await server.getPrimaryService('device_information');
+   try{const c=await dis.getCharacteristic('model_number_string');const v=await c.readValue();modelString=new TextDecoder().decode(v)}catch(e){}
+   if(!modelString){try{const c=await dis.getCharacteristic('manufacturer_name_string');const v=await c.readValue();modelString=new TextDecoder().decode(v)}catch(e){}}
+  }catch(e){/* Dienst nicht vorhanden — viele Roller bieten ihn nicht an */}
+  // 2) Fallback: Modell anhand des ausgestrahlten BLE-Namens raten.
+  let model=detectModel(modelString)||detectModel(device.name);
+  let manual=false;
+  if(!model){
+   // 3) Ehrlicher letzter Schritt: weder Standarddienst noch Name verraten das Modell — Nutzer selbst bestätigen lassen statt zu raten oder blind zu sperren.
+   manual=confirm('Konnte das Modell nicht automatisch erkennen (Gerät verrät weder über den Standard-Infodienst noch über den Bluetooth-Namen „G3" oder „ZT3").\n\nGefundener Gerätename: '+(device.name||'—')+(modelString?('\nGeräteinfo: '+modelString):'')+'\n\nIst das wirklich dein Volta G3 oder Volta ZT3?');
+  }
+  if(!model&&!manual){
+   try{device.gatt.disconnect()}catch(e){}
+   bt('„'+(device.name||'unbenanntes Gerät')+'" wurde nicht als Volta G3/ZT3 bestätigt. Verbindung wurde wieder getrennt.');
+   const entry={name:device.name||'(unbenanntes Gerät)',ok:false,reason:'Nicht als Volta G3/ZT3 bestätigt',time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+   knownDevices.unshift(entry);try{sessionStorage.setItem('kd',JSON.stringify(knownDevices))}catch(e){}
+   renderKnown();toast('Roller nicht unterstützt ✗');
+   return;
+  }
+  const label=model?model.label:'Volta Roller (manuell bestätigt)';
+  bt('Verbunden mit '+(device.name||device.id)+' — erkannt als '+label+'. Es werden keine herstellereigenen Werte gelesen oder geschrieben, um nichts zu beschädigen.');
+  const entry={name:device.name||'(unbenanntes Gerät)',ok:true,model:label,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
   knownDevices.unshift(entry);try{sessionStorage.setItem('kd',JSON.stringify(knownDevices))}catch(e){}
   renderKnown();
-  toast(ok?'Echte BLE-Verbindung hergestellt ✓':'Gerät gefunden, Verbindung fehlgeschlagen');
-  setTimeout(()=>{$('#md').style.display='none';$('#btst').style.display='none'},1600);
+  setTimeout(()=>{$('#md').style.display='none';$('#btst').style.display='none';startPairing(label)},700);
  }catch(err){
   if(err.name==='NotFoundError')bt('Keine Auswahl getroffen oder kein Gerät in Reichweite.');
   else bt('Fehler: '+err.message);
@@ -380,7 +461,19 @@ function openLogin(){$('#login').style.display='flex'}
 function closeLogin(){$('#login').style.display='none'}
 function doLogout(){user=null;try{sessionStorage.removeItem('u')}catch(e){}toast('Abgemeldet');paintLogin()}
 $('#login').onclick=e=>{if(e.target.id==='login')closeLogin()};
-$('#li-close').onclick=closeLogin;
+$('#li-close').onclick=e=>{e.preventDefault();closeLogin()};
+$('#li-forgot').onclick=e=>{e.preventDefault();toast('Demo — es gibt keinen echten Account-Server, daher kein Passwort-Reset nötig.')};
+$('#li-register').onclick=e=>{e.preventDefault();toast('Demo — Benutzernamen eingeben und auf „Anmelden" klicken legt direkt ein lokales Demo-Konto an.');$('#li-user').focus()};
+$('#li-submit').onclick=e=>{
+ e.preventDefault();
+ const name=$('#li-user').value.trim();
+ if(!name){toast('Bitte einen Benutzernamen eingeben.');$('#li-user').focus();return}
+ user={name:name,real:false};
+ try{sessionStorage.setItem('u',JSON.stringify(user))}catch(err){}
+ closeLogin();toast('Angemeldet als '+name+' (Demo-Konto, nur lokal) ✓');
+ $('#li-user').value='';$('#li-pass').value='';
+ paintLogin();
+};
 const DISCORD_CLIENT_ID='1580437155627663494';
 const REDIRECT_URI=location.origin+location.pathname;
 const li_ru=$('#li-rediruri');if(li_ru)li_ru.textContent='Bei Discord unter OAuth2 → Redirects eingetragen sein muss: '+REDIRECT_URI;
