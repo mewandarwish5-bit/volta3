@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="de" data-l="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VOLTA3 – Dein Roller. Voll im Griff.</title>
+<meta name="claude:search" content="VOLTA3 ist eine Konzeptseite für ein Bluetooth-Tool für E-Scooter im Browser. Dunkle Startseite mit Schnee, großem G3-Schriftzug und Rollerbild, DE/EN-Schalter, Ladebildschirm, Roller-hinzufügen-Dialog und ein helles Dashboard mit Seitenleiste, Firmware-Chips, Akku, Live-Kacheln und Einstellungen wie Sicherheit, Schnellfunktionen und Leistung. Dazu das Minispiel Scooter Run.">
+<style>
+:root{--bg:#131418;--card:#1a1c22;--ink:#fff;--mut:#9aa1ae;--line:#262932;--btn:#d5d9e6;--btni:#14161c;--ok:#2fd45f;--wa:#f2b01e;
+--lb:#f2f5f9;--lc:#fff;--li:#161a24;--lm:#5f6878;--ll:#e1e6ee;--nv:#272d4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+body.lt{background:var(--lb);color:var(--li)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:inherit;z-index:30}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0}
+.w{max-width:950px;margin:0 auto;padding:0 20px}
+html[data-l=de] .e,html[data-l=en] .d{display:none}
+.view{display:none}.view.on{display:block}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.85;animation:dr linear infinite}
+@keyframes dr{to{transform:translate(20px,40px)}}
+.top{display:flex;justify-content:space-between;align-items:center;height:68px;position:relative;z-index:2}
+.logo{font-weight:900;font-size:22px;letter-spacing:.02em}.logo b{color:var(--ok)}
+.rt{display:flex;gap:12px;align-items:center}
+.lang{display:flex;background:var(--card);border-radius:99px;padding:3px}
+.lang button{background:none;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;color:var(--mut)}
+html[data-l=de] .lang .bd,html[data-l=en] .lang .be{background:var(--bg);color:#fff}
+.b{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:600;background:#1f222b;color:#fff}
+.b.l{background:var(--btn);color:var(--btni)}.b.s{padding:10px 16px;font-size:14px}
+.hero{text-align:center;position:relative;padding-top:4px}
+.g3{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:min(330px,48vw);font-weight:900;color:#1d2029;line-height:1;z-index:0}
+.hero svg{position:relative;z-index:1;width:min(380px,90%)}
+.hero h1{position:relative;z-index:1;font-size:clamp(28px,5vw,34px);font-weight:700;margin-top:6px}
+.hero p.s{position:relative;z-index:1;max-width:460px;margin:8px auto 22px;color:var(--mut);font-size:17px;line-height:1.6}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.free{font-size:12px;color:var(--mut);margin:16px 0 28px;position:relative;z-index:1}
+.panel{background:var(--card);border-radius:14px;padding:16px;position:relative;z-index:1;margin-bottom:22px}
+.panel h2{font-size:13px;letter-spacing:.02em;text-transform:uppercase;font-weight:700}.panel .sm{font-size:12px;color:var(--mut);margin:2px 0 12px}
+.gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.sc{display:flex;gap:12px;background:var(--bg);border-radius:10px;padding:12px;position:relative;align-items:center}
+.sc svg{width:80px;flex:none}.sc h3{font-size:14px}.sc small{display:block;font-size:12px}.sc p{font-size:12px;color:var(--mut)}
+.sc::after{content:"";position:absolute;right:12px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--ok)}.sc.w::after{background:var(--wa)}
+.ok{color:var(--ok)}.wa{color:var(--wa)}
+.step{background:var(--bg);border-radius:10px;padding:14px}.step b.n{color:var(--ok);font-size:26px;display:block}
+.note{font-size:12px;color:var(--mut);margin-top:12px}.note u{color:#fff}
+footer{padding:24px 0 36px;font-size:12px;color:var(--mut);text-align:center;position:relative;z-index:1}footer a{margin:0 8px;text-decoration:underline}
+/* loader */
+#ld{display:none;min-height:100vh;align-items:center;justify-content:center}
+.lbox{width:min(520px,88vw)}
+.scene{height:min(290px,56vw);border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(#6d95bb,#a9c3d9 60%,#dbe6ef 60%,#c5d4e2);box-shadow:0 20px 40px rgba(20,30,60,.3)}
+.scene .tr{position:absolute;bottom:40%;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:70px solid #245a3c}
+.scene svg{position:absolute;left:50%;bottom:6%;width:50%;transform:translateX(-50%)}
+.lt2{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;margin-top:12px;color:var(--lm)}
+.pb{height:3px;background:var(--ll);margin-top:8px}.pb i{display:block;height:100%;width:0;background:#4fd4e6;transition:width 1.4s}
+/* app */
+.card{background:var(--lc);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.hc{max-width:690px;margin:0 auto;padding:20px}
+.car{text-align:center;position:relative;height:280px;overflow:hidden}
+.car .gt{position:absolute;left:0;right:0;top:-10px;font-size:150px;font-weight:900;color:#e3e8f0;line-height:1}
+.car svg{position:relative;width:260px;margin-top:20px}
+.car h2{font-size:22px;font-weight:700;position:relative}.car p{color:var(--lm);position:relative}
+.chip{display:inline-block;background:#f6ecc7;color:#8a6a0a;border-radius:99px;padding:2px 14px;font-weight:700;font-size:14px;margin-top:6px;position:relative}
+.dots{display:flex;gap:10px;justify-content:center;margin:12px 0}.dots i{width:9px;height:9px;border-radius:50%;background:#cfd6e0;cursor:pointer}.dots i.on{background:var(--li)}
+.hc .card{margin-bottom:12px}.hc h4{font-size:15px;margin-bottom:8px}.hc p{font-size:13px;color:var(--lm)}
+.kv{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ab{background:#1b2038;color:#fff;border-radius:10px;padding:11px 16px;font-weight:600}.ab.g{background:#d5dae4;color:#808899}.ab.m{background:#e3e7ef;color:var(--li)}
+.ab.o{background:none;border:1px solid #c7cedb;color:var(--li)}
+#md{display:none;position:fixed;inset:0;background:rgba(20,25,40,.35);z-index:25;align-items:flex-end;justify-content:center}
+#md .sh{background:#fff;color:var(--li);width:min(640px,100%);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.op{display:flex;gap:14px;padding:12px 0;cursor:pointer;text-align:left;background:none;width:100%}.op b{display:block;font-size:15px}.op span{font-size:13px;color:var(--lm)}
+#dash{display:none;grid-template-columns:80px 1fr;min-height:100vh}
+.sb{background:#e8edf4;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0;position:sticky;top:0;height:100vh}
+.sb button{background:none;font-size:11px;color:var(--lm);padding:8px 4px;border-radius:99px;width:64px;line-height:1.3}.sb button i{display:block;font-style:normal;font-size:19px}.sb button.on{color:var(--li);font-weight:700}.sb button.on i{background:#d7deea;border-radius:99px;padding:2px 0}
+.mn{padding:14px;min-width:0}
+.tb{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 14px;flex-wrap:wrap}
+.tb h3{font-size:22px;font-weight:500;letter-spacing:.02em}
+.vc{display:flex;align-items:center;gap:8px;background:#e4e9f1;border-radius:10px;padding:6px 12px;font-size:12px;flex:1;min-width:120px}.vc b{font-weight:600}.vc s{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#10a542;text-decoration:none}.vc s.r{background:#c32b3a}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}#dash{grid-template-columns:62px 1fr}}
+.rest{color:#0c6b36;font-weight:600}.pct{font-size:56px;font-weight:300;line-height:1.1}.pct small{font-size:15px}
+.bar{height:7px;background:#aab2c3;margin:6px 0}.bar i{display:block;height:100%;width:44%;background:#0d5c33}
+.vis{position:relative;height:250px;display:flex;justify-content:center;align-items:center}.vis .gb{position:absolute;left:8%;right:8%;top:70px;height:80px;border-radius:14px;background:linear-gradient(90deg,#78a58f 50%,#dfe7e3 50%)}.vis svg{position:relative;width:300px}
+.sec{background:#fff;border-radius:14px;padding:14px 14px 4px;margin-bottom:14px}.sec h4{font-size:15px;font-weight:500;margin-bottom:6px}
+.it{display:flex;align-items:center;gap:12px;padding:9px 0}.it .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:#fdeacb}
+.it div{flex:1;font-size:14px}.it small{display:block;font-size:11.5px;color:var(--lm)}.it em{font-style:normal;font-size:13px;color:var(--lm)}
+.tg{width:52px;height:30px;border-radius:99px;background:#d5dae4;position:relative;flex:none}.tg::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#2a2f40;transition:.2s}.tg.on{background:#222a45}.tg.on::after{left:26px;background:#fff}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}.tl div{background:#eef1f6;border-radius:10px;padding:10px}.tl b{display:block;font-size:22px}.tl span{font-size:11px;color:var(--lm)}
+canvas{width:100%;max-width:300px;border:1px solid var(--line);border-radius:16px;background:var(--card);touch-action:none;display:block}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222a45;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:40;pointer-events:none}.toast.on{opacity:1}
+.seg{display:inline-flex;background:#dfe4ee;border-radius:99px;padding:4px;gap:2px;flex-wrap:wrap}.seg button{background:none;border-radius:99px;padding:8px 16px;font-size:13px;color:var(--lm)}.seg button.on{background:#fff;color:var(--li);font-weight:700;box-shadow:0 1px 3px rgba(20,30,60,.2)}
+.card2{background:#fff;border-radius:14px;padding:14px 16px;margin-top:12px;font-size:14px;color:var(--li)}.card2.segc{padding:12px 16px}
+.hint{font-size:12px;color:var(--lm);line-height:1.5}.warn{background:#d9d6c8;border:1px solid #6d6a5a;border-radius:14px;padding:9px 14px;margin-top:12px;font-size:12.5px;color:#6a4f00}.warn.r{background:#f5d9dc;border-color:#e3b3b8;color:#a5222e}
+.fi{width:100%;border:1px solid #c7cedb;border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;background:#fff;color:var(--li)}
+.mapx{background:#d9deea;border-radius:14px;margin-top:12px;height:300px;display:grid;place-items:center;font-size:12px;color:var(--li)}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:13px}.ck small{display:block;font-size:11.5px;color:var(--lm)}.ck input{width:20px;height:20px;accent-color:#222a45;margin-top:2px}
+.sub{background:#e4e9f1;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:13px}
+.chs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chs button{background:none;border:1px solid #c7cedb;border-radius:8px;padding:8px 12px;font-size:12px}.chs button.on{border-color:#222a45;background:#eef1f6}
+.two{display:grid;grid-template-columns:1fr 1fr;border:1px solid #c7cedb;border-radius:8px;overflow:hidden}.two .ab{border-radius:0;background:#fff}
+.cd{background:#e4e9f1;border-radius:8px;padding:2px 12px;margin-right:6px;font:inherit;font-size:12px}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.gr2{grid-template-columns:1fr}}.dgc{background:#dfe4ee;border:1px solid #c7cedb}
+.bdg{font-size:10px;border-radius:99px;padding:2px 10px;font-weight:700;border:1px solid}.bdg.y{color:#d9a000;border-color:#f0cf6a;background:#fdf6dc}.bdg.g2{color:#2a9a3d;border-color:#8fd29c;background:#e8f7ea}
+select.fi{appearance:auto}.ab:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="s" viewBox="0 0 300 230"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="178" r="36" stroke="#22252c" stroke-width="16"/><circle cx="62" cy="178" r="20" stroke="#6b717e" stroke-width="5"/><circle cx="244" cy="178" r="36" stroke="#22252c" stroke-width="16"/><circle cx="244" cy="178" r="20" stroke="#6b717e" stroke-width="5"/>
+<path d="M62 178 86 92 74 24 M74 24h-18l10 -10h22l6 14" stroke="#3a3e48" stroke-width="9"/><path d="M80 24c4-8 8-12 14-12" stroke="#d0243a" stroke-width="5"/>
+<path d="M84 140l44 20h110" stroke="#4a4f5c" stroke-width="12"/><path d="M86 126l8 -20" stroke="#d0243a" stroke-width="6"/><path d="M244 178 232 146" stroke="#d6a300" stroke-width="5"/></g><rect x="100" y="148" width="130" height="14" rx="7" fill="#2f333c"/><path d="M212 134q30-14 46 4v10h-46z" fill="#2b2e36"/><circle cx="52" cy="176" r="7" fill="#d0243a"/><circle cx="234" cy="176" r="6" fill="#d0243a"/></symbol></defs></svg>
+<div id="snow"></div>
+
+<!-- HOME -->
+<main class="view on" id="v-home"><div class="w">
+<div class="top"><a class="logo" href="#home">VOLTA<b>3</b></a><div class="rt"><div class="lang"><button class="bd" data-l="de">DE</button><button class="be" data-l="en">EN</button></div><a class="b l s" href="#app"><span class="d">Web-App starten</span><span class="e">Open web app</span></a></div></div>
+<header class="hero"><div class="g3">G3</div><svg viewBox="0 0 300 230"><use href="#s"/></svg>
+<h1><span class="d">Dein Roller. Voll im Griff.</span><span class="e">Your scooter. Fully in control.</span></h1>
+<p class="s"><span class="d">VOLTA3 verbindet sich direkt aus dem Browser mit deinem Roller — Live-Werte, Custom-Firmware, Updates, Tasten-Menü und Navigation am Display.</span><span class="e">VOLTA3 connects to your scooter straight from the browser — live data, custom firmware, updates, button menu and navigation on the display.</span></p>
+<div class="cta"><a class="b l" href="#app"><span class="d">Web-App starten</span><span class="e">Open web app</span></a><a class="b" href="#demo"><span class="d">Demo ohne Roller</span><span class="e">Try the demo</span></a></div>
+<p class="free"><span class="d">Kostenlos, ohne Anmeldung nutzbar · Chrome und Edge · auch als Android-App</span><span class="e">Free, no account needed · Chrome and Edge · also as an Android app</span></p></header>
+
+<div class="panel"><h2><span class="d">Unterstützte Roller</span><span class="e">Supported scooters</span></h2><p class="sm"><span class="d">Das Modell wird automatisch an der Seriennummer erkannt.</span><span class="e">The model is detected automatically from the serial number.</span></p>
+<div class="gr"><div class="sc"><svg viewBox="0 0 300 230"><use href="#s"/></svg><div><h3>Volta Max G3</h3><small class="ok"><span class="d">Voller Umfang</span><span class="e">Full support</span></small><p><span class="d">Original- und Custom-Firmware, Tasten-Menü, Navigation, Diebstahlschutz, Zusatzakku, alle Regionen.</span><span class="e">Stock and custom firmware, button menu, navigation, anti-theft lock, external battery, all regions.</span></p></div></div>
+<div class="sc w"><svg viewBox="0 0 300 230"><use href="#s"/></svg><div><h3>Volta ZT3 / ZT3 Pro</h3><small class="wa"><span class="d">Grundfunktionen</span><span class="e">Basic support</span></small><p><span class="d">Verbinden und die Original-Einstellungen. Mehr folgt.</span><span class="e">Connect and adjust the stock settings. More to come.</span></p></div></div></div></div>
+
+<div class="panel"><h2><span class="d">So geht’s</span><span class="e">How it works</span></h2><p class="sm"></p><div class="gr">
+<div class="step"><b class="n">1</b><b><span class="d">Web-App öffnen</span><span class="e">Open the web app</span></b><p style="color:var(--mut);font-size:13px"><span class="d">In Chrome oder Edge auf Rechner oder Android-Handy — oder die Android-App installieren.</span><span class="e">In Chrome or Edge on desktop or Android — or install the Android app.</span></p></div>
+<div class="step"><b class="n">2</b><b><span class="d">Roller verbinden</span><span class="e">Connect your scooter</span></b><p style="color:var(--mut);font-size:13px"><span class="d">Roller einschalten, „Roller hinzufügen“ tippen, beim ersten Mal die Power-Taste drücken.</span><span class="e">Switch on, tap “Add scooter”, press the power button the first time.</span></p></div>
+<div class="step"><b class="n">3</b><b><span class="d">Einstellen und fahren</span><span class="e">Adjust and ride</span></b><p style="color:var(--mut);font-size:13px"><span class="d">Werte anpassen, Firmware aktualisieren, Menü einrichten — Änderungen gelten sofort.</span><span class="e">Change settings, update firmware, set up your menu — applied right away.</span></p></div></div>
+<p class="note"><span class="d"><b>Voraussetzung:</b> Browser mit Web Bluetooth (Chrome, Edge, Opera). Safari und iPhone/iPad unterstützen es nicht. Änderungen erfolgen auf eigenes Risiko — siehe <a href="#disclaimer"><u>Haftungsausschluss</u></a>.</span><span class="e"><b>Requirement:</b> a browser with Web Bluetooth (Chrome, Edge, Opera). Safari and iPhone/iPad do not support it. Changes are at your own risk — see the <a href="#disclaimer"><u>disclaimer</u></a>.</span></p></div>
+
+<div class="panel"><h2>Scooter Run</h2><p class="sm" style="margin-bottom:12px"><span class="d">Pause? Fahr eine Runde — drei Spuren, Boost und Hindernisse. Dein Rekord bleibt auf diesem Gerät.</span><span class="e">Taking a break? Ride a lap — three lanes, boost and obstacles. Your high score stays on this device.</span></p><a class="b l s" href="#run">/scooter-run</a></div>
+<div class="panel" style="text-align:center"><h2 style="font-size:20px;text-transform:none"><span class="d">Bereit?</span><span class="e">Ready?</span></h2><p class="sm"><span class="d">Öffne die Web-App und verbinde deinen Roller — oder schau dir erst die Demo an.</span><span class="e">Open the web app and connect your scooter — or start with the demo.</span></p><div class="cta"><a class="b l" href="#app"><span class="d">Web-App starten</span><span class="e">Open web app</span></a><a class="b" href="#demo"><span class="d">Demo ohne Roller</span><span class="e">Try the demo</span></a></div></div>
+<footer><span class="d">VOLTA3 ist ein unabhängiges Konzept ohne Verbindung zu einem Rollerhersteller.</span><span class="e">VOLTA3 is an independent concept, not affiliated with any scooter maker.</span><br><a href="#privacy"><span class="d">Datenschutz</span><span class="e">Privacy</span></a><a href="#disclaimer"><span class="d">Haftungsausschluss</span><span class="e">Disclaimer</span></a><a href="#home">kontakt@volta3.example</a></footer></div></main>
+
+<!-- LOADER -->
+<main class="view" id="ld"><div class="lbox"><div class="scene"><span class="tr" style="left:18%"></span><span class="tr" style="left:45%;bottom:42%;transform:scale(.7)"></span><span class="tr" style="left:80%;transform:scale(1.2)"></span><svg viewBox="0 0 300 230"><use href="#s"/></svg></div><div class="lt2"><span>LÄDT…</span><span>VOLTA3</span></div><div class="pb"><i id="pi"></i></div></div></main>
+
+<!-- APP HOME -->
+<main class="view" id="v-ah"><div class="hc">
+<div class="car"><div class="gt" id="gt">G3</div><svg viewBox="0 0 300 230"><use href="#s"/></svg><h2 id="ct">Volta KickScooter G3</h2><p id="cs">Rohe Kraft, voll unter Kontrolle.</p><span class="chip">Noch nicht umgesetzt</span></div>
+<div class="dots"><i data-i="0"></i><i class="on" data-i="1"></i><i data-i="2"></i></div>
+<div class="card"><h4>Konto</h4><div class="kv"><p id="ah-konto-txt">Nicht angemeldet — gekoppelte Roller bleiben nur auf diesem Gerät. Mit Konto folgen sie dir in App und Web, ohne neu zu koppeln. Freiwillig.</p><button class="ab o" id="ah-login-btn">Anmelden</button></div></div>
+<div class="card"><h4>Verbindung</h4><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ab" id="add">Roller hinzufügen</button><button class="ab g">Aussteigen</button><button class="ab m" data-t="Demo">Remote Login</button></div></div>
+<div class="card"><h4>Bekannte Roller</h4><div id="known-list"><p>Noch keine Roller gekoppelt. <a href="#demo" style="text-decoration:underline">Demo ansehen</a></p></div></div></div>
+<div id="md"><div class="sh"><h4 style="font-size:17px;margin-bottom:8px">Roller hinzufügen</h4>
+<div id="btst" style="display:none;background:#eef1f6;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px"></div>
+<button class="op" id="o1"><b>🔵</b><div><b>Über Bluetooth suchen</b><span>Öffnet die echte Bluetooth-Geräteauswahl deines Browsers — zeigt wirklich Geräte in Reichweite. Es werden keine herstellereigenen Werte gelesen oder geschrieben.</span></div></button>
+<button class="op" data-t="QR-Scanner: Demo"><b>▦</b><div><b>Mit QR-Code hinzufügen</b><span>Den Code am Roller scannen — Original-Aufkleber oder VOLTA3-Code. Danach wird gesucht, gekoppelt und aktiviert.</span></div></button>
+<button class="op" data-t="Backup: Demo"><b>⎘</b><div><b>Aus Backup wiederherstellen</b><span>Ein Backup: Griffbrett, Live-Kacheln und Automatisierungen. Der Schlüssel ist nicht dabei — beim ersten Verbinden ist einmal die POWER-Taste fällig.</span></div></button></div></div>
+
+<div id="login"><div class="sh">
+<h4 style="font-size:17px;margin-bottom:4px">Anmelden</h4>
+<p class="hint" style="margin-bottom:14px">Echtes Discord-Login (OAuth2). Es öffnet sich wirklich discord.com.</p>
+<button class="op" id="li-discord"><b>🎮</b><div><b>Mit Discord fortfahren</b><span>Leitet zu discord.com weiter und zurück.</span></div></button>
+<div id="li-rediruri" style="margin-top:12px;font-size:11.5px;color:var(--lm);background:#f5f6f8;border-radius:8px;padding:8px 10px;word-break:break-all"></div>
+<p class="hint" style="margin-top:14px;text-align:center" id="li-close">Abbrechen</p>
+</div></div></main>
+
+<!-- DASHBOARD -->
+<div id="dash"><nav class="sb"><button class="on" data-p="r"><i>🛴</i>Roller</button><button data-p="n"><i>▲</i>Navi</button><button data-p="f"><i>🛠</i>ID &amp; FW</button><button data-p="p"><i>👤</i>Profil</button><button data-p="t"><i>⌨</i>Tools</button><button data-p="x" style="margin-top:auto"><i>←</i>Zurück</button></nav>
+<div class="mn"><div class="tb"><h3>1CGCC0000C0000</h3><div class="vc"><b>VCU</b> 2.1.8<s></s></div><div class="vc"><b>MCU</b> 2.4.0<s class="r"></s></div><div class="vc"><b>BMS</b> 4.1.6.8<s></s></div><div class="vc"><b>BMS_Ext</b> 1.2.3<s></s></div><div class="vc"><b>BLE</b> 0.4.5<s></s></div></div>
+<div class="pp" id="p-r"><div class="cols"><div>
+<div class="card"><div class="rest">⚡ Rest 1:26 h</div><div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="pct">44<small>%</small></div><small id="odo">00043.6 km</small></div><div class="bar"><i></i></div><div>Reichweite <b style="font-size:20px;font-weight:500">28.0</b> km</div>
+<div class="vis"><div class="gb"></div><svg viewBox="0 0 300 230"><use href="#s"/></svg></div></div>
+<button class="ab" id="ldb" style="width:100%;text-align:left;margin:12px 0;padding:14px 16px"><b>Live-Dashboard</b><br><small style="font-weight:400">Tacho &amp; Werte live — Vorrang auf dem Bus</small></button>
+<div class="card" style="display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:12px"><div><button class="ab m" style="border-radius:50%;width:60px;height:60px;font-size:20px" data-p="n">▲</button><br>Navigation</div><div style="background:#eef1f6;border-radius:99px;padding:10px 30px;color:#aab">🔔 Ziehen<br>Einschalten</div><div><button class="ab m" style="border-radius:50%;width:60px;height:60px;font-size:20px" id="gs">⚙</button><br>Einstellungen</div></div>
+<div class="card" style="margin-top:12px"><b>〰 Live</b><p style="margin:6px 0 8px">Werte vom Roller, während du hinsiehst: Zahl, Zeiger, Balken oder Verlauf. Aufgezeichnet wird nichts — dafür ist der Datenlogger da.</p><div class="tl" id="tl" style="display:none"><div><b id="sp">0</b><span>km/h</span></div><div><b id="pw">0</b><span>Watt</span></div><div><b id="tp">24</b><span>°C</span></div></div><button class="ab m" id="kb" style="width:100%">+ Kachel hinzufügen</button></div></div>
+<div><div style="font-size:16px;margin:2px 0 12px">☰ Einstellungen ⌄</div>
+<div class="sec"><h4>Sicherheit</h4>
+<div class="it"><span class="ic">🔒</span><div>Verriegelungsfunktion<small>PIN oder Tastenfolge, Air Lock</small></div><em>›</em></div>
+<div class="it"><span class="ic" style="background:#fde0e3">🔔</span><div>Alarm bei Unregelmäßigkeit<small>Akustischer und optischer Alarm bei ungewöhnlicher Erschütterung.</small></div><em>an ›</em></div>
+<div class="it"><span class="ic" style="background:#fde0e3">⏻</span><div>Automatische Abschaltung<small>Steht das Fahrzeug länger als eingestellt, schaltet es ab.</small></div><em>— ›</em></div>
+<div class="it"><span class="ic" style="background:#fde0e3">◎</span><div>TCS (Traktionskontrolle)<small>Hält das Fahrzeug auf glatter Fahrbahn ruhig.</small></div><button class="tg on"></button></div>
+<div class="it"><span class="ic" style="background:#dce9fb">✋</span><div>Halten am Hang<small>Bremshebel gedrückt halten blockiert den Motor am Hang. Erneut drücken hebt es auf.</small></div><button class="tg"></button></div></div>
+<div class="sec"><h4>Schnellfunktionen</h4>
+<div class="it"><span class="ic" style="background:#d6f1ee">▲</span><div>Walk-Modus (~6 km/h)<small>Schiebehilfe mit etwa 6 km/h.</small></div><button class="tg on"></button></div>
+<div class="it"><span class="ic" style="background:#fdf1c7">⚡</span><div>BOOST-Funktion</div><button class="tg"></button></div>
+<div class="it"><span class="ic" style="background:#d6f1ee">★</span><div>Benutzerdefinierte Tasteneinstellungen<small>Was ein Druck auf die frei belegbare Taste auslöst.</small></div><em>— ›</em></div></div>
+<div class="sec"><h4>Leistung</h4>
+<div class="it"><span class="ic" style="background:#dce9fb">◔</span><div>Wählen Sie den Geschwindigkeitsmodus<small>Welche Fahrmodi am Roller zur Verfügung stehen.</small></div><em>›</em></div>
+<div class="it"><span class="ic" style="background:#d6f1ee">◔</span><div>Passen Sie den Modus Geschwindigkeit an<small>Maximale Geschwindigkeit für jeden Modus anpassen.</small></div><em>›</em></div>
+<div class="it"><span class="ic" style="background:#d6f1ee">▲</span><div>Motor-Anfahrtempo<small>Mit CFW werden diese Werte nur über die CFW-Seite bearbeitet.</small></div><em>5 km/h</em></div>
+<div class="it"><span class="ic" style="background:#e1f1d6">▮</span><div>Rekuperation (KERS)<small>Wie stark der Motor beim Rollen bremst und dabei lädt.</small></div><select class="fi" style="width:130px"><option>Aus</option><option>Niedrig</option><option>Hoch</option></select></div>
+<div class="it"><span class="ic" style="background:#fde0ee">⫼</span><div>E-Brems-Stärke<small>Elektrische Bremskraft am Bremshebel (nicht KERS). Vorsicht erhöhen — die Firmware begrenzt den Wert nicht.</small><input type="range" min="0" max="10" value="0" style="width:100%;accent-color:#222a45"></div></div>
+<div class="it"><span class="ic" style="background:#fde0ee">⫼</span><div>Beschleunigungsmodus</div><select class="fi" style="width:130px"><option>Eco</option><option>Normal</option><option>Sport</option></select></div></div>
+<div class="sec"><h4>Andere</h4>
+<div class="it"><span class="ic" style="background:#d4f2fb">🔊</span><div>Soundeffekte</div><em>— ›</em></div>
+<div class="it"><span class="ic" style="background:#fdf1c7">💡</span><div>Lichteffekte</div><em>›</em></div>
+<div class="it"><span class="ic" style="background:#e1f1d6">▮</span><div>Ladelimit<small>Geht an das Batteriemanagement, nicht an die Steuerung.</small></div><em>— ›</em></div>
+<div class="it"><span class="ic" style="background:#fde0e3">⏻</span><div>Aus beim Klappen</div><button class="tg"></button></div>
+<div class="it"><span class="ic" style="background:#dce9fb">◔</span><div>Anzeigetafel-Einstellungen<small>Was das Display zeigt.</small></div><em>›</em></div>
+<div class="it"><span class="ic" style="background:#e1f1d6">⚑</span><div>Imperiale Einheiten (mph)<small>Gilt für die Anzeige am Fahrzeug, nicht nur in der App.</small></div><button class="tg"></button></div></div>
+<div class="sec"><h4>Volta Laboratory</h4><p style="font-size:12px;color:#7a5d00;margin-bottom:6px">⚠ Auf US-Region setzen sich die Werte der Laborgruppe beim Kaltstart zurück.</p>
+<div class="it"><span class="ic" style="background:#fde0ee">⫼</span><div>Gasunterstützung Gelände</div><select class="fi" style="width:130px"><option>Schließen</option><option>Öffnen</option></select></div>
+<div class="it"><span class="ic" style="background:#fde0ee">⫼</span><div>Bergauf-Unterstützung</div><button class="tg"></button></div>
+<div class="it"><span class="ic" style="background:#fde0ee">✋</span><div>Bergab-Bremsassistent</div><button class="tg"></button></div></div>
+<div class="sec"><h4>Weitere Seiten</h4>
+<div class="it"><div>VOLTA CFW-VCU<small>Daten-getriebene CFW-Seite (Baukasten) — neben der alten.</small></div><em>›</em></div>
+<div class="it"><div>CFW-MCU <small style="display:inline;color:#7a5d00">antwortet nicht</small><small>Motor-Tuning der Regler-CFW. Gelasht wird nur über deren Seite.</small></div><em>›</em></div>
+<div class="it"><div>Mod-Seiten<small>Eigene Baukasten-Seiten aus dem Konto — je Roller ein-/ausblendbar.</small></div><em>›</em></div>
+<div class="it"><div>Zusatzakku<small>Werte und Ladelimit der zweiten Akku-Platine als Baukasten-Seite.</small></div><em>›</em></div>
+<div class="it"><div>Wartung &amp; Power<small>Wartungsbefehle der Originalfirmware als Baukasten-Seite.</small></div><em>›</em></div></div>
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><button class="ab m dm">Sichern</button><button class="ab m dm">Zurückholen</button><small style="color:var(--lm)">Diese Seite als Datei</small></div>
+</div></div></div>
+<div class="pp" id="p-n" style="display:none"><div class="warn">⚗ In Arbeit — experimentell. Bitte immer auf den Verkehr achten.</div>
+<div class="card2"><b>Google-Zugriffsschlüssel</b><div style="display:flex;gap:10px;margin:10px 0"><input class="fi" placeholder="Alza..."><button class="ab dm">Sichern</button></div><p class="hint">Der Schlüssel bleibt auf diesem Gerät und geht nur an Google. Ein eigener kommt aus der Google Cloud Console: Projekt anlegen, „Directions API“, „Places API“ und „Maps JavaScript API“ aktivieren und den Schlüssel auf diese APIs beschränken.</p></div>
+<div class="mapx">Ohne Google-Schlüssel gibt es keine Karte.</div>
+<div class="card2"><div class="kv"><span>Fahrt</span><span>⌄</span></div><div class="sub"><div class="kv"><span>☰ Routenoptionen</span><small>Radprofil ⌃</small></div></div>
+<label class="ck"><input type="checkbox"><span>Auf allen Straßen fahren<small>Rechnet wie für ein Fahrzeug statt wie fürs Rad — keine Radwege, dafür auch keine Umwege über Fußgängerzonen.</small></span></label>
+<label class="ck"><input type="checkbox" checked><span>Autobahnen und Fähren meiden<small>Beim Radprofil ohnehin ausgeschlossen.</small></span></label>
+<div style="display:flex;gap:10px;margin:12px 0"><button class="ab dm">Losfahren</button><button class="ab g">Anhalten</button></div>
+<p class="hint">Langer Druck auf die Karte: Ziel setzen oder Zwischenstopp einfügen.</p><p class="hint">Route und Karte kommen von Google (Web), die Position vom Gerät. Aufs Display gehen nur Manöver, Distanzen und die beiden Straßennamen.</p><p class="hint" style="color:#7a5d00">Vorführbetrieb: Suche, Route, Karte und das Display-Abbild laufen ganz normal — nur gefunkt wird nichts.</p></div></div>
+
+<div class="pp" id="p-f" style="display:none"><div class="card2 segc"><div class="seg" data-g="fw"><button class="on" data-s="flash">Flash VOLTA FW</button><button data-s="sn">SN &amp; Laufleistung</button><button data-s="ota">OTA</button><button data-s="dg">Downgrade</button></div></div>
+<div class="sp" data-g="fw" id="sp-flash"><div class="warn">▣ Flasht die VOLTA-CFW auf die VCU (Demo). Vor jedem Flash wird automatisch eine Sicherung angelegt — geht etwas schief, kann sie zurückgespielt werden.</div>
+<div class="card2" id="repo-card"><div class="kv"><b>CFW aus dem Repo</b><span>⟳</span></div><p style="color:#a5222e;font-size:13px;margin-top:8px" id="repo-locked">Das Firmware-Repo ist nur angemeldet lesbar. <a href="#" id="repo-login-link" style="text-decoration:underline">Jetzt anmelden</a>.</p>
+<div id="repo-open" style="display:none"><label class="ck"><input type="radio" name="cfwv" checked><span>VOLTA-CFW 1.4.2 <small>Stabil · empfohlen</small></span></label><label class="ck"><input type="radio" name="cfwv"><span>VOLTA-CFW 1.5.0-beta <small>Neue Farbmodi, kann Fehler haben</small></span></label></div></div>
+<div class="card2"><div class="kv"><b>MCU-Firmware (optional)</b><span>⟳</span></div><p class="hint" style="margin:8px 0">Flasht die Motorregler-Firmware. Nötig u. a. für den schnellen Underglow-/Rücklicht-Strobe. Die VCU-CFW läuft auch ohne.</p><p class="hint" id="mcu-note">▭ Keine MCU-Firmware im Repo.</p></div>
+<div class="card2"><b>Flashen</b><div style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="ab g" id="btn-cfw-flash">CFW flashen</button><span class="hint" id="flash-stage"></span></div><div class="bar" style="margin-top:10px;display:none" id="flash-bar-wrap"><i id="flash-bar"></i></div></div>
+<div class="card2"><div class="kv"><b>Sicherungen</b><span class="hint">nur in dieser Sitzung</span></div><div id="backup-list"><p class="hint" style="margin-top:8px">Noch keine Sicherung angelegt.</p></div></div></div>
+
+<div class="sp" data-g="fw" id="sp-sn" style="display:none"><div class="card2"><b>Geschützter Schreibweg</b><p class="hint" style="margin-top:6px">Änderungen gehen einen zweistufigen Weg: erst ins RAM und zurücklesen, danach dauerhaft speichern. Nur im Stillstand nutzen. Hier nur als Vorführung — es wird nichts geschrieben.</p></div>
+<div class="card2"><b>Aktuell</b><p class="hint" style="margin-top:8px">Seriennummer &nbsp; <span style="color:var(--li);font-size:13px">1CGCC0000C0000</span></p><p class="hint">Region &nbsp; <span style="color:#0c6b36;font-size:13px">C — US Standard</span></p></div>
+<div class="card2"><b>Region ändern</b><p class="hint" style="margin:6px 0 10px">Region-Voreinstellung wählen (Demo).</p><div class="chs"><button class="on">C US Standard</button><button>A EU 25 km/h ⚠</button><button>B Deutschland 20 km/h ⚠</button><button>D AU ⚠</button><button>E US 45 km/h ⚠</button></div>
+<label class="ck"><input type="checkbox"><span>Benutzerdefinierte Nummer angeben</span></label><p class="hint">Neue SN &nbsp; <span style="color:var(--li);font-size:13px">1CGCC0000C0000</span></p><p class="hint" style="color:#0c6b36">Format gültig.</p>
+<label class="ck"><input type="checkbox" checked><span>Stock-Einstellungen retten<small>Das Schreiben setzt im Roller die Einstellungen auf Werk zurück. Mit Häkchen werden sie vorher gelesen und danach wieder geschrieben.</small></span></label>
+<div style="display:flex;gap:10px;margin-top:8px"><button class="ab g">Auf Roller schreiben</button><button class="ab m dm">Sichere SN generieren</button></div></div>
+<div class="card2"><div class="kv"><b>Kilometerstand</b><button class="ab m dm">Neu lesen</button></div><p class="hint" style="margin:8px 0">Aktuell: 43.6 km (Demo)</p><label class="hint">Neuer Stand<br><input class="fi" value="43.6" style="width:140px"> km</label><div class="warn" style="margin-top:12px">⚖ Der Stand wird dauerhaft im Steuergerät gespeichert. Ein falsch angepasster Kilometerstand ist beim Verkauf Betrug. Nach oben korrigieren — etwa nach einem Tausch des Steuergeräts — ist davon nicht betroffen.</div></div>
+<div class="card2"><b>Aktivierungsdatum</b><p class="hint" style="margin:6px 0">Register 0x40 — Format (Jahr−2000)·512 + Monat·32 + Tag. 0 = „2000.00.00“ (nie aktiviert).</p><p class="hint">▦ 2026.03.14 (0x40 = 0x346e)</p><div style="display:flex;gap:10px;margin-top:8px"><button class="ab g">Datum setzen</button><button class="ab g">Heute</button></div></div></div>
+
+<div class="sp" data-g="fw" id="sp-ota" style="display:none"><div class="warn r">⚠ Firmware-Flash über BLE. Ein Fehlschlag kann das Board unbrauchbar machen. Der Trockenlauf sendet nichts — er prüft nur den Container. Der echte Flash braucht den Haken und eine Bestätigung.</div>
+<div class="card2"><b>OTA Flash</b><p class="hint" style="margin:8px 0 4px">Ziel</p><select class="fi"><option>VCU (Steuergerät) · Board 0x16</option><option>MCU (Motorregler)</option><option>BMS</option></select>
+<p class="hint" style="margin:14px 0 4px">Firmware</p><div class="two"><button class="ab m dm" id="btn-pick-file">🗀 Datei wählen</button><button class="ab m dm" id="btn-repo-file">☁ Firmware-Repo</button></div><input type="file" id="fw-file" style="display:none" accept=".zip,.bin,.enc">
+<p class="hint" style="margin-top:8px" id="fw-file-info">Zip oder FIRM.bin.enc (.zip/.bin/.enc) — „Datei wählen“ antippen</p>
+<p class="hint" style="margin:14px 0 4px">Flashen</p><label class="ck"><input type="checkbox" id="chk-wake"><span>VCU vorher aufwecken — weckt einen Roller im Standby vor dem Flash-Start.</span></label>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px"><button class="ab g" id="btn-ota-flash" disabled>Flashen</button><span class="hint" id="ota-stage"></span></div>
+<div class="bar" style="margin-top:10px;display:none" id="ota-bar-wrap"><i id="ota-bar"></i></div></div>
+<div class="card2"><b>⌄ Flash-Protokoll</b><p class="hint" style="margin:8px 0">Der Roller antwortet je Seite mit einem Opcode und einem Status-Byte (0 = ok, 1 = abgelehnt). Live-Zeilen erscheinen hier während des Flashens.</p>
+<div id="ota-log" style="font-family:monospace;font-size:12px;color:var(--lm);white-space:pre-wrap;line-height:1.6"></div>
+<p class="hint"><code class="cd">0</code> OK — Seite geschrieben.</p><p class="hint"><code class="cd">5</code> Paket-Index-Fehler — Roller aus/ein, sauberer Start ab Seite 0.</p><p class="hint"><code class="cd">7</code> Daten-Fehler — Container und Länge prüfen.</p><p class="hint"><code class="cd">8</code> Image-Verify fehlgeschlagen — CRC/MD5 der Firmware prüfen.</p><p class="hint"><code class="cd">9</code> Session ungültig — neu starten.</p></div></div>
+
+<div class="sp" data-g="fw" id="sp-dg" style="display:none"><div class="card2" style="background:none;box-shadow:none"><div class="kv"><b>🔒 Downgrade &amp; Unlock</b><span>⟳</span></div><p class="hint" style="margin-top:6px">Pro Controller eine Kachel mit den verfügbaren Methoden. Methode auswählen und starten.</p></div>
+<div class="gr2">
+<div class="card2 dgc" id="dg-vcu"><div class="kv"><b>▣ VCU</b><span class="bdg y" id="dg-vcu-badge">Status unklar</span></div><p class="hint" style="margin:12px 0 4px">Downgrade to</p><select class="fi" id="dg-vcu-sel"><option>0.4.3 (stock, unlocked)</option><option>0.4.5 (stock, aktuell)</option></select><div style="text-align:right;margin-top:14px"><button class="ab m" id="dg-vcu-start">▶ Start</button></div><p class="hint" id="dg-vcu-stage" style="margin-top:6px"></p></div>
+<div class="card2 dgc" id="dg-mcu"><div class="kv"><b>▣ MCU</b><span class="bdg g2" id="dg-mcu-badge">Unlocked</span></div><p class="hint" style="margin:12px 0 4px">Downgrade to</p><select class="fi" id="dg-mcu-sel"><option>2.3.8 (stock)</option><option>2.4.0 (aktuell)</option></select><div style="text-align:right;margin-top:14px"><button class="ab m" id="dg-mcu-start">▶ Start</button></div><p class="hint" id="dg-mcu-stage" style="margin-top:6px"></p></div></div></div></div>
+
+<div class="pp" id="p-p" style="display:none"><div class="card2 segc"><div class="seg" data-g="pr"><button class="on" data-s="konto">Konto</button><button data-s="verb">Verbindungen</button><button data-s="dar">Darstellung</button><button data-s="set">Einstellungen</button></div></div>
+<div class="sp" data-g="pr" id="sp-konto"><div class="card2"><b>Konto</b><p class="hint" style="margin:8px 0 12px" id="konto-txt">Nicht angemeldet — gekoppelte Roller bleiben nur auf diesem Gerät.</p><button class="ab" id="konto-btn">Anmelden</button></div></div>
+<div class="sp" data-g="pr" id="sp-verb" style="display:none"><div class="card2"><b>API-Zugang</b><p class="hint" style="margin:8px 0 12px">Token + Schlüssel, mit denen sich ein Programm oder eine andere App-Instanz („Remote Login“) auf deinen Roller aufschaltet — lokal über 127.0.0.1 oder übers Relay. Freigegeben wird je Roller mit dem Schalter „API“ in der Kopfzeile.</p><button class="ab dm">API-Zugang einrichten</button><p class="hint" style="margin-top:8px">Legt Token und Schlüssel an (zuerst „nur lesen“).</p></div></div>
+<div class="sp" data-g="pr" id="sp-dar" style="display:none"><div class="card2"><b>Darstellung</b><div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button class="ab m" id="lg" style="border-radius:50%;width:40px;height:40px;padding:0">DE</button><button class="ab m dm" style="border-radius:50%;width:40px;height:40px;padding:0">◐</button><span class="hint">Sprache und Hell/Dunkel (hell, dunkel, automatisch). Nur auf diesem Gerät.</span></div></div></div>
+<div class="sp" data-g="pr" id="sp-set" style="display:none"><div class="card2"><b>Aktualisierung</b><p class="hint" style="margin-top:8px">Diese Fassung läuft im Browser — sie ist nach dem Neuladen der Seite auf dem neuesten Stand. Die Android-App erneuert sich selbst.</p></div>
+<div class="card2"><b>Anzeige</b><div class="it"><div>Demo-Roller anzeigen<small>Die Vorführ-Roller (feste Werte, ohne Bluetooth) in der Liste „Bekannte Roller“ zeigen.</small></div><button class="tg"></button></div></div></div></div>
+
+<div class="pp" id="p-t" style="display:none"><div class="card2 segc"><div class="seg" data-g="tl"><button class="on" data-s="bug">Bug melden</button><button data-s="info">Info</button></div></div>
+<div class="sp" data-g="tl" id="sp-bug"><div class="card2"><b>Was ist passiert?</b><textarea class="fi" rows="4" placeholder="Was wolltest du tun, was ist stattdessen passiert, und ließ es sich wiederholen?" style="margin:10px 0"></textarea><p class="hint" style="text-align:right">0/4000</p><input class="fi" placeholder="Rückfragen an … (freiwillig, darf leer sein)"></div>
+<div class="card2"><b>Was mitgeht</b><p class="hint" style="margin:8px 0">Ein Schnappschuss der App: Abschnitte (App, Sitzung, gespeicherte Roller, Datenlogger, Protokoll) — zusammen wenige kB. Nicht dabei: Schlüssel, Token und alles zum Standort.</p><button class="ab m dm">Vorschau ansehen</button></div>
+<div class="card2"><b>Die Layouts mitschicken</b><p class="hint" style="margin:8px 0">Jedes passende Layout wird gefragt, was gerade in seinen Registern steht. Das dauert und ist deshalb ein eigener Knopf.</p><button class="ab g">Layouts auslesen</button><p class="hint" style="margin-top:8px">Vorführbetrieb — es gibt keine echten Register zu lesen.</p></div>
+<div class="card2"><b>Abschicken</b><div style="display:flex;gap:10px;margin:10px 0"><button class="ab dm">Senden</button><button class="ab g">Als Datei sichern</button></div><p class="hint">Ohne Schilderung geht nichts raus — ein Anhang ohne Frage hilft niemandem.</p></div></div>
+<div class="sp" data-g="tl" id="sp-info" style="display:none"><div class="card2"><b>VOLTA3</b><div style="font-size:22px;margin:6px 0">VOLTA3</div><p class="hint">Version 0.1.0 · Web · Konzept-Build</p></div>
+<div class="card2"><div class="kv"><div><b>Zugang</b><p class="hint" style="margin-top:8px" id="info-txt">Nicht angemeldet. Manche Reiter sind nur nach Anmeldung sichtbar.</p></div><div style="display:flex;gap:8px" id="info-btns"><button class="ab o" id="info-discord-btn">Mit Discord</button></div></div></div>
+<div class="card2"><b>Dank</b><p class="hint" style="margin-top:8px">VOLTA3 ist ein unabhängiges Konzept. Dank an alle, die ihr Wissen offen teilen und die Community zusammenhalten.</p></div>
+<div class="card2"><b>Verweise</b><p class="hint" style="margin:8px 0">↗ Projektseite — https://volta3.example</p><p class="hint">↗ Dokumentation — https://volta3.example/docs</p><div class="sub kv" style="margin-top:12px"><span>⌄ Verwendete Pakete</span><span>23</span></div><div class="sub" style="margin-top:8px">⌄ Karten und Kartendaten</div></div></div></div>
+</div></div>
+
+<!-- RUN / LEGAL -->
+<main class="view" id="v-run"><div class="w" style="padding-top:20px;padding-bottom:40px"><a class="b l s" href="#home">←</a><h2 style="margin:16px 0 4px">Scooter Run</h2><p style="color:var(--mut);margin-bottom:12px">← → · Space = Boost · Tap</p><canvas id="cv" width="300" height="420"></canvas>
+<div style="margin-top:12px;display:flex;gap:8px"><button class="b s" id="L">←</button><button class="b s" id="B">Boost</button><button class="b s" id="R">→</button><span id="sc" style="margin-left:auto;align-self:center">0 · Best 0</span></div></div></main>
+<main class="view" id="v-legal"><div class="w" style="padding:20px"><a class="b l s" href="#home">←</a><h2 style="margin:16px 0 8px"><span class="d">Haftungsausschluss &amp; Datenschutz</span><span class="e">Disclaimer &amp; privacy</span></h2><p style="color:var(--mut)"><span class="d">Konzeptseite. Änderungen an echten Rollern erfolgen auf eigenes Risiko; Landesgesetze zu Tempo und Zulassung gelten immer. Die Demo speichert nur Sprache und Spielrekord lokal im Browser.</span><span class="e">Concept page. Changes to real scooters are at your own risk; local speed and road-legal rules always apply. The demo only stores language and high score in your browser.</span></p></div></main>
+<div class="toast" id="ts"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#ts');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1700)};
+// snow
+$('#snow').innerHTML=Array.from({length:38},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-direction:alternate;animation-iteration-count:infinite;transform:scale(${.5+Math.random()})"></i>`).join('');
+// lang
+let L='de';try{L=localStorage.getItem('l')||((navigator.language||'de').slice(0,2)==='en'?'en':'de')}catch(e){}
+const setL=l=>{document.documentElement.dataset.l=l;document.documentElement.lang=l;try{localStorage.setItem('l',l)}catch(e){}};setL(L);
+$$('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+// router
+let runOn=false,tm=0;
+function show(id,lt){$$('main.view').forEach(e=>e.classList.toggle('on',e.id===id));$('#dash').style.display=id==='dash'?'grid':'none';$('#ld').style.display=id==='ld'?'flex':'none';document.body.classList.toggle('lt',!!lt);$('#snow').style.display=lt?'none':'block';scrollTo(0,0)}
+function route(){const h=location.hash.slice(1)||'home';runOn=h==='run';clearTimeout(tm);
+ if(h==='app'){show('ld',1);$('#pi').style.width='0';setTimeout(()=>$('#pi').style.width='100%',30);tm=setTimeout(()=>show('v-ah',1),1500)}
+ else if(h==='demo'){$('#dash').style.display='grid';show('dash',1)}
+ else if(h==='run'){show('v-run');start()}
+ else if(h==='disclaimer'||h==='privacy')show('v-legal');
+ else show('v-home')}
+addEventListener('hashchange',route);
+// app home
+const S=[['G1','Volta KickScooter G1','Der Einstieg in die Stadt.'],['G3','Volta KickScooter G3','Rohe Kraft, voll unter Kontrolle.'],['Z3','Volta ZT3 Pro','Klassiker mit Grundfunktionen.']];
+$$('.dots i').forEach(d=>d.onclick=()=>{const s=S[d.dataset.i];$('#gt').textContent=s[0];$('#ct').textContent=s[1];$('#cs').textContent=s[2];$$('.dots i').forEach(x=>x.classList.toggle('on',x===d))});
+$('#add').onclick=()=>$('#md').style.display='flex';
+$('#md').onclick=e=>{if(e.target.id==='md')$('#md').style.display='none'};
+// ---- Real Web Bluetooth device scan (no proprietary read/write) ----
+let knownDevices=[];try{knownDevices=JSON.parse(sessionStorage.getItem('kd')||'[]')}catch(e){}
+function renderKnown(){
+ const el=$('#known-list');if(!el)return;
+ if(!knownDevices.length){el.innerHTML='<p>Noch keine Roller gekoppelt. <a href="#demo" style="text-decoration:underline">Demo ansehen</a></p>';return}
+ el.innerHTML=knownDevices.map(d=>`<div class="it" style="padding:8px 0"><span class="ic" style="background:${d.ok?'#e1f1d6':'#fde0e3'}">🔵</span><div>${d.name}<small>${d.ok?'Verbunden':'Gefunden, GATT-Verbindung fehlgeschlagen'} · ${d.time}</small></div></div>`).join('')+'<p class="hint" style="margin-top:6px">Es wurden keine herstellereigenen Werte gelesen oder geschrieben.</p>';
+}
+renderKnown();
+function bt(msg){const b=$('#btst');b.style.display='block';b.textContent=msg}
+$('#o1').onclick=async()=>{
+ if(!navigator.bluetooth){bt('Dein Browser unterstützt kein Web Bluetooth. Nötig: Chrome oder Edge, Desktop oder Android (kein Safari/iPhone).');return}
+ try{
+  bt('Öffne die Bluetooth-Geräteauswahl deines Browsers …');
+  const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[]});
+  bt('Gewählt: '+(device.name||'(unbenanntes Gerät)')+' — verbinde …');
+  let ok=false;
+  try{await device.gatt.connect();ok=true;bt('Verbunden mit '+(device.name||device.id)+'. Es werden keine herstellereigenen Werte gelesen oder geschrieben, um nichts zu beschädigen.')}
+  catch(err){bt('Gerät gewählt, aber die GATT-Verbindung schlug fehl: '+err.message)}
+  const entry={name:device.name||'(unbenanntes Gerät)',ok,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+  knownDevices.unshift(entry);try{sessionStorage.setItem('kd',JSON.stringify(knownDevices))}catch(e){}
+  renderKnown();
+  toast(ok?'Echte BLE-Verbindung hergestellt ✓':'Gerät gefunden, Verbindung fehlgeschlagen');
+  setTimeout(()=>{$('#md').style.display='none';$('#btst').style.display='none'},1600);
+ }catch(err){
+  if(err.name==='NotFoundError')bt('Keine Auswahl getroffen oder kein Gerät in Reichweite.');
+  else bt('Fehler: '+err.message);
+ }
+};
+$$('[data-t]').forEach(b=>b.onclick=()=>toast(b.dataset.t));
+// dashboard
+$$('.sb button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==='x'){location.hash='app';return}$$('.sb button').forEach(x=>x.classList.toggle('on',x===b));$$('.pp').forEach(e=>e.style.display=e.id==='p-'+p?'block':'none')});
+$$('.cols [data-p]').forEach(b=>b.onclick=()=>$(`.sb [data-p=${b.dataset.p}]`).click());
+$$('.tg').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+$('#gs').onclick=()=>$('.cols>div:last-child').scrollIntoView({behavior:'smooth'});
+$('#kb').onclick=$('#ldb').onclick=()=>{$('#tl').style.display='grid';$('#kb').textContent='✓ Kacheln aktiv'};
+$$('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$$('.sp[data-g="'+g.dataset.g+'"]').forEach(p=>p.style.display=p.id==='sp-'+b.dataset.s?'block':'none')}));
+$$('.dm').forEach(b=>b.onclick=()=>toast('Demo — es wird nichts geschrieben'));
+$$('.chs button').forEach(b=>b.onclick=()=>{$$('.chs button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#lg').onclick=()=>{setL(document.documentElement.dataset.l==='de'?'en':'de');$('#lg').textContent=document.documentElement.dataset.l.toUpperCase()};
+setInterval(()=>{const s=Math.round(18+Math.random()*7);$('#sp').textContent=s;$('#pw').textContent=Math.round(s*14+Math.random()*40);$('#tp').textContent=24+Math.round(Math.random()*4)},900);
+// game
+const cv=$('#cv'),x=cv.getContext('2d');let lane=1,ob=[],sc=0,best=0,boost=false,raf=0,f=0;
+try{best=+localStorage.getItem('best')||0}catch(e){}
+function start(){lane=1;ob=[];sc=0;f=0;cancelAnimationFrame(raf);loop()}
+function loop(){if(!runOn)return;f++;const sp=boost?7:4;
+ if(f%Math.max(18,50-sc/60|0)===0)ob.push({l:Math.random()*3|0,y:-30});
+ ob.forEach(o=>o.y+=sp);ob=ob.filter(o=>o.y<440);sc+=boost?2:1;const px=50+lane*100,py=350;
+ if(ob.some(o=>o.l===lane&&o.y>py-30&&o.y<py+30)){if(sc>best){best=sc;try{localStorage.setItem('best',best)}catch(e){}}start();return}
+ x.clearRect(0,0,300,420);x.strokeStyle='#262932';x.lineWidth=2;[100,200].forEach(a=>{x.beginPath();x.moveTo(a,0);x.lineTo(a,420);x.stroke()});
+ x.fillStyle='#9aa1ae';ob.forEach(o=>x.fillRect(50+o.l*100-16,o.y-16,32,32));
+ x.fillStyle='#2fd45f';x.save();x.translate(px,py);if(boost)x.rotate(-.25);x.fillRect(-12,-22,24,44);x.restore();
+ $('#sc').textContent=sc+' · Best '+best;raf=requestAnimationFrame(loop)}
+const mv=d=>lane=Math.max(0,Math.min(2,lane+d));
+$('#L').onclick=()=>mv(-1);$('#R').onclick=()=>mv(1);$('#B').onpointerdown=()=>boost=true;addEventListener('pointerup',()=>boost=false);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1);if(e.key===' ')boost=true});
+addEventListener('keyup',e=>{if(e.key===' ')boost=false});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();mv(e.clientX<r.left+r.width/2?-1:1)});
+// ---- Login (Demo, Discord only) ----
+let user=null;try{user=JSON.parse(sessionStorage.getItem('u')||'null')}catch(e){}
+function paintLogin(){
+ const on=!!user;
+ $('#repo-locked').style.display=on?'none':'block';$('#repo-open').style.display=on?'block':'none';
+ $('#konto-txt').textContent=on?('Angemeldet als '+user.name+' (Discord, Demo).'):'Nicht angemeldet — gekoppelte Roller bleiben nur auf diesem Gerät.';
+ $('#konto-btn').textContent=on?'Abmelden':'Anmelden';
+ const ahb=$('#ah-login-btn');if(ahb)ahb.textContent=on?'Abmelden':'Anmelden';
+ const aht=$('#ah-konto-txt');if(aht)aht.textContent=on?('Angemeldet als '+user.name+'.'):'Nicht angemeldet — gekoppelte Roller bleiben nur auf diesem Gerät. Mit Konto folgen sie dir in App und Web, ohne neu zu koppeln. Freiwillig.';
+ $('#info-txt').textContent=on?('Angemeldet als '+user.name+'.'):'Nicht angemeldet. Manche Reiter sind nur nach Anmeldung sichtbar.';
+ $('#info-btns').innerHTML=on?'<button class="ab o" id="info-logout-btn">Abmelden</button>':'<button class="ab o" id="info-discord-btn">Mit Discord</button>';
+ $('#btst').textContent=on?'':'';
+ bindAuthButtons();
+}
+function bindAuthButtons(){
+ const d=$('#info-discord-btn');if(d)d.onclick=openLogin;
+ const lo1=$('#konto-btn');if(lo1)lo1.onclick=()=>user?doLogout():openLogin();
+ const lo3=$('#ah-login-btn');if(lo3)lo3.onclick=()=>user?doLogout():openLogin();
+ const lo2=$('#info-logout-btn');if(lo2)lo2.onclick=doLogout;
+}
+function openLogin(){$('#login').style.display='flex'}
+function closeLogin(){$('#login').style.display='none'}
+function doLogout(){user=null;try{sessionStorage.removeItem('u')}catch(e){}toast('Abgemeldet');paintLogin()}
+$('#login').onclick=e=>{if(e.target.id==='login')closeLogin()};
+$('#li-close').onclick=closeLogin;
+const DISCORD_CLIENT_ID='1580437155627663494';
+const REDIRECT_URI=location.origin+location.pathname;
+const li_ru=$('#li-rediruri');if(li_ru)li_ru.textContent='Bei Discord unter OAuth2 → Redirects eingetragen sein muss: '+REDIRECT_URI;
+$('#li-discord').onclick=()=>{
+ const url='https://discord.com/api/oauth2/authorize?client_id='+encodeURIComponent(DISCORD_CLIENT_ID)+'&redirect_uri='+encodeURIComponent(REDIRECT_URI)+'&response_type=token&scope=identify';
+ location.href=url;
+};
+async function handleDiscordReturn(){
+ if(!location.hash.includes('access_token='))return false;
+ const p=new URLSearchParams(location.hash.slice(1));
+ const token=p.get('access_token');
+ history.replaceState(null,'',location.pathname+location.search+'#app');
+ if(!token)return true;
+ try{
+  const r=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+token}});
+  if(r.ok){const d=await r.json();user={name:d.username+(d.discriminator&&d.discriminator!=='0'?'#'+d.discriminator:''),avatar:d.avatar?('https://cdn.discordapp.com/avatars/'+d.id+'/'+d.avatar+'.png'):null,real:true}}
+  else{user={name:'Discord-Nutzer (Name nicht abrufbar)',real:true}}
+ }catch(e){user={name:'Discord-Nutzer (Name nicht abrufbar — Netzwerk blockiert)',real:true}}
+ try{sessionStorage.setItem('u',JSON.stringify(user))}catch(e){}
+ closeLogin();toast('Echt angemeldet'+(user.name?(' als '+user.name):'')+' ✓');
+ paintLogin();
+ return true;
+}
+handleDiscordReturn();
+const rll=$('#repo-login-link');if(rll)rll.onclick=e=>{e.preventDefault();openLogin()};
+paintLogin();
+
+// ---- Backups (created automatically before every flash) ----
+let backups=[];
+function makeBackup(target){
+ const b={id:Date.now(),target,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),size:(180+Math.random()*40|0)+' KB'};
+ backups.unshift(b);renderBackups();return b;
+}
+function renderBackups(){
+ const el=$('#backup-list');if(!el)return;
+ if(!backups.length){el.innerHTML='<p class="hint" style="margin-top:8px">Noch keine Sicherung angelegt.</p>';return}
+ el.innerHTML=backups.map(b=>`<div class="it" style="padding:8px 0"><span class="ic" style="background:#e1f1d6">⎘</span><div>${b.target}<small>${b.time} · ${b.size}</small></div><button class="ab m dm" style="padding:7px 12px;font-size:12px" data-restore="${b.id}">Wiederherstellen</button></div>`).join('');
+ el.querySelectorAll('[data-restore]').forEach(btn=>btn.onclick=()=>toast('Sicherung zurückgespielt (Demo) ✓'));
+}
+renderBackups();
+
+// ---- Generic flash simulator: backup -> erase -> write -> verify -> done/fail ----
+function runFlash(target,{stageEl,barWrap,bar,logEl,btn,onDone}){
+ btn.disabled=true;const orig=btn.textContent;btn.textContent='Läuft …';
+ if(barWrap)barWrap.style.display='block';if(bar)bar.style.width='0%';
+ const bk=makeBackup(target);toast('Sicherung angelegt: '+target);
+ if(logEl)logEl.textContent='';
+ const stages=[['Sicherung geprüft',8],['Lösche Sektor',28],['Schreibe Firmware',72],['Prüfe CRC32 / MD5',94],['Fertig',100]];
+ let i=0;
+ const codes=[0,0,0,2,0,0,8===9?9:0,0];
+ const step=()=>{
+  if(i>=stages.length){
+   const ok=Math.random()>0.12;
+   if(bar)bar.style.width='100%';
+   if(ok){stageEl.textContent='Flash OK ✓';toast(target+': Flash erfolgreich ✓');}
+   else{stageEl.textContent='Fehler — Sicherung wird zurückgespielt …';if(logEl)logEl.textContent+=`\n[ACK 07] Daten-Fehler — Abbruch`;
+    setTimeout(()=>{stageEl.textContent='Sicherung zurückgespielt — Originalzustand wiederhergestellt';toast(target+': Fehler erkannt, Sicherung zurückgespielt');},900)}
+   btn.disabled=false;btn.textContent=orig;if(onDone)onDone(ok);
+   return;
+  }
+  const [label,pct]=stages[i];stageEl.textContent=label+' …';if(bar)bar.style.width=pct+'%';
+  if(logEl)logEl.textContent+=(logEl.textContent?'\n':'')+`[Seite ${i+1}/${stages.length}] ACK 00 — ${label}`;
+  i++;setTimeout(step,420+Math.random()*260);
+ };
+ step();
+}
+
+// ---- OTA tab: real file picker ----
+let otaFile=null;
+$('#btn-pick-file').onclick=()=>$('#fw-file').click();
+$('#btn-repo-file').onclick=()=>{if(!user){toast('Dafür zuerst anmelden');openLogin();return}otaFile={name:'volta-cfw-1.4.2.bin.enc',size:214}; $('#fw-file-info').innerHTML='✓ Aus Repo gewählt: <b>'+otaFile.name+'</b> · '+otaFile.size+' KB';$('#btn-ota-flash').disabled=false};
+$('#fw-file').onchange=e=>{const f=e.target.files[0];if(!f)return;otaFile=f;const kb=(f.size/1024).toFixed(1);
+ $('#fw-file-info').innerHTML='✓ Gewählt: <b>'+f.name+'</b> · '+kb+' KB · geprüft (Demo-CRC32: '+(Math.random().toString(16).slice(2,10))+')';
+ $('#btn-ota-flash').disabled=false};
+$('#btn-ota-flash').onclick=()=>{if(!otaFile){toast('Zuerst eine Datei wählen');return}
+ runFlash('OTA · '+otaFile.name,{stageEl:$('#ota-stage'),barWrap:$('#ota-bar-wrap'),bar:$('#ota-bar'),logEl:$('#ota-log'),btn:$('#btn-ota-flash')})};
+
+// ---- Flash VOLTA FW tab ----
+$('#btn-cfw-flash').onclick=()=>{if(!user){toast('Firmware-Repo erst nach Anmeldung nutzbar');openLogin();return}
+ runFlash('VCU · VOLTA-CFW',{stageEl:$('#flash-stage'),barWrap:$('#flash-bar-wrap'),bar:$('#flash-bar'),btn:$('#btn-cfw-flash')})};
+
+// ---- Downgrade / Unlock tab ----
+function wireDowngrade(btnId,stageId,badgeId,sel){
+ const btn=$(btnId);if(!btn)return;
+ btn.onclick=()=>{const val=$(sel).value;const stage=$(stageId);btn.disabled=true;const orig=btn.textContent;btn.textContent='Läuft …';
+  makeBackup(btnId.includes('vcu')?'VCU (vor Downgrade)':'MCU (vor Downgrade)');
+  stage.textContent='Sichere aktuellen Stand …';
+  setTimeout(()=>{stage.textContent='Schreibe '+val+' …';
+   setTimeout(()=>{const ok=Math.random()>0.15;
+    if(ok){stage.textContent='Fertig ✓ — jetzt: '+val;$(badgeId).textContent='Unlocked';$(badgeId).className='bdg g2';toast('Downgrade/Unlock OK (Demo) ✓')}
+    else{stage.textContent='Fehler — Sicherung zurückgespielt, Originalstand aktiv';toast('Fehler erkannt, Sicherung zurückgespielt')}
+    btn.disabled=false;btn.textContent=orig;
+   },1100)},700)};
+}
+wireDowngrade('#dg-vcu-start','#dg-vcu-stage','#dg-vcu-badge','#dg-vcu-sel');
+wireDowngrade('#dg-mcu-start','#dg-mcu-stage','#dg-mcu-badge','#dg-mcu-sel');
+
+route();
+</script>
+</body>
+</html>
